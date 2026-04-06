@@ -1,0 +1,44 @@
+audio:
+  sample_rate: 22050
+  n_fft: 1024
+  hop_length: 256
+  win_length: 1024
+  n_mels: 80
+  fmin: 0
+  fmax: 8000
+  ref_level_db: 20
+  min_level_db: -100
+  max_wav_value: 32768.0
+
+text:
+  language: "auto"
+  symbol_set: "unified"
+  add_blank: true
+
+speaker_encoder:
+  type: "ge2e"
+  embedding_dim: 256
+  checkpoint: null
+
+training:
+  seed: 42
+  mixed_precision: true
+  grad_clip: 1.0
+  batch_size: 32
+  num_workers: 4
+  max_steps: 500000
+  log_interval: 100
+  eval_interval: 1000
+  save_interval: 5000
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_steps: 4000
+
+distributed:
+  backend: "nccl"
+  find_unused_parameters: false
+
+paths:
+  data_root: "data"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"

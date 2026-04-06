@@ -1,0 +1,28 @@
+model:
+  name: "ecapa_tdnn"
+  channels: 1024
+  embedding_dim: 192
+  n_classes: 7000
+
+  # SE-Res2Block
+  res2net_scale: 8
+  se_channels: 128
+  dilation_sizes: [2, 3, 4]
+
+  # Loss
+  loss_type: "aam_softmax"
+  aam_margin: 0.2
+  aam_scale: 30
+
+training:
+  batch_size: 128
+  learning_rate: 1.0e-3
+  max_steps: 200000
+  scheduler: "cyclic"
+  num_utts_per_speaker: 2
+  min_num_frames: 200
+  max_num_frames: 400
+
+data:
+  training_files: "data/filelists/speaker_train.txt"
+  validation_files: "data/filelists/speaker_val.txt"

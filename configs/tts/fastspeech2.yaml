@@ -1,0 +1,32 @@
+model:
+  name: "fastspeech2"
+  encoder_hidden: 256
+  encoder_layers: 4
+  encoder_heads: 2
+  encoder_conv_kernel: 9
+  encoder_dropout: 0.2
+  decoder_hidden: 256
+  decoder_layers: 4
+  decoder_heads: 2
+  decoder_conv_kernel: 9
+  decoder_dropout: 0.2
+  n_speakers: 0
+  gin_channels: 256
+  use_speaker_encoder: true
+
+  # Variance adaptor
+  variance_predictor_channels: 256
+  variance_predictor_kernel: 3
+  variance_predictor_layers: 2
+  variance_predictor_dropout: 0.5
+  pitch_feature_level: "phoneme_level"
+  energy_feature_level: "phoneme_level"
+
+training:
+  batch_size: 32
+  learning_rate: 1.0e-3
+  max_steps: 400000
+
+data:
+  training_files: "data/filelists/train.txt"
+  validation_files: "data/filelists/val.txt"

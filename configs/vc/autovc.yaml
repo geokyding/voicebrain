@@ -1,0 +1,21 @@
+model:
+  name: "autovc"
+  encoder_dim: 512
+  encoder_layers: 3
+  decoder_dim: 512
+  decoder_layers: 3
+  freq_downsample: 32
+  gin_channels: 256
+  use_speaker_encoder: true
+
+training:
+  batch_size: 4
+  learning_rate: 1.0e-4
+  max_steps: 200000
+  lambda_recon: 1.0
+  lambda_content: 1.0
+
+data:
+  training_files: "data/filelists/vc_train.txt"
+  validation_files: "data/filelists/vc_val.txt"
+  segment_len: 128
